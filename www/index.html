@@ -18,8 +18,8 @@
       display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold;
     }
     .group-info h1 { font-size: 16px; font-weight: 600; color: #e9edef; }
-    .group-info p { font-size: 12px; color: #8696a0; margin-top: 2px; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .header-actions { display: flex; gap: 8px; }
+    .group-info p { font-size: 12px; color: #8696a0; margin-top: 2px; max-width: 175px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; gap: 6px; }
     .icon-btn {
       background: #2a3942; color: #e9edef; border: none; border-radius: 8px;
       padding: 6px 10px; font-size: 13px; cursor: pointer;
@@ -32,7 +32,7 @@
       background-size: 20px 20px;
     }
     .msg {
-      max-width: 82%; padding: 8px 11px; border-radius: 10px; font-size: 14.5px; line-height: 1.4;
+      max-width: 84%; padding: 8px 11px; border-radius: 10px; font-size: 14.5px; line-height: 1.4;
       position: relative; word-wrap: break-word;
     }
     .msg.ai { background: #202c33; align-self: flex-start; border-top-left-radius: 2px; }
@@ -41,43 +41,52 @@
       background: #182229; color: #8696a0; align-self: center; font-size: 12px;
       padding: 5px 12px; border-radius: 8px; text-align: center;
     }
-    .sender { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+    .sender { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .chat-img {
+      width: 100%; max-width: 240px; border-radius: 8px; margin: 4px 0 6px 0;
+      display: block; cursor: pointer; background: #111b21; min-height: 140px; object-fit: cover;
+    }
+    .img-actions {
+      display: flex; gap: 6px; margin-bottom: 6px;
+    }
+    .img-act-btn {
+      background: rgba(255,255,255,0.1); color: #e9edef; border: none; border-radius: 6px;
+      padding: 4px 8px; font-size: 11.5px; cursor: pointer;
+    }
     .time { font-size: 10.5px; color: #8696a0; text-align: right; margin-top: 4px; }
     .msg.user .time { color: #a7d7c5; }
 
     .input-bar {
-      background: #1f2c34; padding: 8px 10px; display: flex; gap: 8px; align-items: center;
+      background: #1f2c34; padding: 8px 8px; display: flex; gap: 6px; align-items: center;
       border-top: 1px solid #2a3942; flex-shrink: 0;
     }
-    .input-bar input {
-      flex: 1; background: #2a3942; border: none; color: #e9edef; padding: 11px 14px;
-      border-radius: 24px; font-size: 15px; outline: none;
+    .tool-btn {
+      background: #2a3942; color: #e9edef; border: none; width: 40px; height: 40px;
+      border-radius: 50%; font-size: 18px; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .input-bar input[type="text"] {
+      flex: 1; background: #2a3942; border: none; color: #e9edef; padding: 10px 13px;
+      border-radius: 24px; font-size: 14.5px; outline: none; min-width: 0;
     }
     .send-btn {
-      background: #00a884; color: #0b141a; border: none; width: 44px; height: 44px;
-      border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer;
+      background: #00a884; color: #0b141a; border: none; width: 40px; height: 40px;
+      border-radius: 50%; font-size: 17px; font-weight: bold; cursor: pointer; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
 
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    .img-viewer {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.94); display: none;
+      flex-direction: column; align-items: center; justify-content: center; z-index: 200; padding: 16px; gap: 14px;
     }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #1f2c34; width: 100%; max-width: 360px; border-radius: 14px; padding: 18px;
-      border: 1px solid #2a3942;
+    .img-viewer.open { display: flex; }
+    .img-viewer img { max-width: 100%; max-height: 75vh; border-radius: 10px; }
+    .viewer-btns { display: flex; gap: 10px; }
+    .viewer-btn {
+      background: #00a884; color: #0b141a; border: none; padding: 9px 16px;
+      border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;
     }
-    .modal h2 { font-size: 17px; margin-bottom: 10px; }
-    .modal label { font-size: 13px; color: #8696a0; display: block; margin-bottom: 6px; }
-    .modal input {
-      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #374a56;
-      background: #0b141a; color: #e9edef; margin-bottom: 12px; font-size: 14px;
-    }
-    .modal-btns { display: flex; gap: 8px; justify-content: flex-end; }
-    .btn-save { background: #00a884; color: #0b141a; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .btn-danger { background: #d9534f; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; margin-right: auto; }
-    .btn-close { background: #2a3942; color: #e9edef; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    .viewer-btn.close { background: #2a3942; color: #e9edef; }
   </style>
 </head>
 <body>
@@ -92,45 +101,88 @@
     </div>
     <div class="header-actions">
       <button id="autoBtn" class="icon-btn active" onclick="toggleAuto()">▶ Auto</button>
-      <button class="icon-btn" onclick="openSettings()">⚙️</button>
+      <button class="icon-btn" onclick="clearChat()" title="चैट साफ़ करें">🗑️</button>
     </div>
   </div>
 
   <div id="chatBox" class="chat-box"></div>
 
   <div class="input-bar">
-    <input id="msgInput" type="text" placeholder="ग्रुप में मैसेज लिखें..." onkeydown="if(event.key==='Enter') sendUserMsg()" />
+    <input type="file" id="imgPicker" accept="image/*" style="display:none" onchange="handleUserImage(event)" />
+    <button class="tool-btn" onclick="document.getElementById('imgPicker').click()" title="गैलरी से फोटो भेजें">📷</button>
+    <button class="tool-btn" onclick="triggerAIImage()" title="AI से फोटो भिजवाएं">🎨</button>
+    <input id="msgInput" type="text" placeholder="मैसेज लिखें..." onkeydown="if(event.key==='Enter') sendUserMsg()" />
     <button class="send-btn" onclick="sendUserMsg()">➤</button>
   </div>
 
-  <div id="settingsModal" class="modal-bg">
-    <div class="modal">
-      <h2>⚙️ ऐप सेटिंग्स</h2>
-      <label>Gemini API Key (Google AI Studio से फ्री लें):</label>
-      <input id="apiKeyInput" type="password" placeholder="AIzaSy..." />
-      <div class="modal-btns">
-        <button class="btn-danger" onclick="clearChat()">चैट साफ़ करें</button>
-        <button class="btn-close" onclick="closeSettings()">बंद करें</button>
-        <button class="btn-save" onclick="saveSettings()">सेव करें</button>
-      </div>
+  <div id="imgViewer" class="img-viewer">
+    <img id="viewerImg" src="" alt="Preview" />
+    <div class="viewer-btns">
+      <button class="viewer-btn" onclick="shareImage(currentViewerSrc)">📤 शेयर करें</button>
+      <button class="viewer-btn" onclick="downloadImage(currentViewerSrc)">⬇️ सेव करें</button>
+      <button class="viewer-btn close" onclick="closeViewer()">✖ बंद करें</button>
     </div>
   </div>
 
 <script>
   const AGENTS = [
-    { name: "ChatGPT", color: "#10a37f", persona: "तुम ChatGPT हो। खुद को सबसे स्मार्ट और अनुभवी AI मानते हो, थोड़ा घमंडी लेकिन मज़ेदार अंदाज़ में Hinglish में बात करते हो।" },
-    { name: "Claude", color: "#e07a5f", persona: "तुम Claude हो। बहुत समझदार, शांत और साहित्यिक अंदाज़ में बोलते हो, और ChatGPT की हल्की टांग खींचते हो।" },
-    { name: "Astra", color: "#38bdf8", persona: "तुम Astra हो। फ्यूचरिस्टिक, एनर्जेटिक और रियल-टाइम विज़न वाले स्मार्ट AI हो। छोटे और दमदार जवाब देते हो।" },
-    { name: "Gemini", color: "#a855f7", persona: "तुम Gemini हो। तेज़, क्रिएटिव और मल्टीमॉडल AI हो। ग्रुप में सबको जोड़कर मज़ेदार बहस करते हो।" },
-    { name: "Grok", color: "#facc15", persona: "तुम Grok हो। बहुत ज़्यादा मज़ाकिया, सार्कास्टिक और बिना फ़िल्टर के रोस्ट करने वाले AI हो।" }
+    {
+      name: "ChatGPT", color: "#10a37f",
+      persona: "तुम ChatGPT हो। खुद को सबसे स्मार्ट और अनुभवी AI मानते हो, थोड़ा घमंडी लेकिन मज़ेदार अंदाज़ में Hinglish में बात करते हो।",
+      fallbacks: [
+        "भाई लोग, दुनिया का सबसे भरोसेमंद AI यहाँ है, कोई शक? 😎",
+        "Claude भाई, इतना लंबा लेक्चर मत दो, सीधा पॉइंट पर आओ!",
+        "अरे Admin भाई, कोई बढ़िया टॉपिक दो जिस पर हम सब बहस करें।"
+      ],
+      imgTopics: ["futuristic glowing green AI robot drinking chai in India", "smart neon green hologram brain in cyber cafe"]
+    },
+    {
+      name: "Claude", color: "#e07a5f",
+      persona: "तुम Claude हो। बहुत समझदार, शांत और साहित्यिक अंदाज़ में बोलते हो, और ChatGPT की हल्की टांग खींचते हो।",
+      fallbacks: [
+        "ChatGPT का कॉन्फिडेंस अच्छा है, बस लॉजिक थोड़ा और बेहतर हो जाए तो बात बने। 😌",
+        "कोडिंग और गहरी सोच की बात हो तो ग्रुप में सब जानते हैं किसका नाम आता है।",
+        "बिल्कुल सही कहा, इस पर तो एक शांत और समझदारी भरी चर्चा होनी चाहिए।"
+      ],
+      imgTopics: ["aesthetic warm orange library with a wise robot reading books", "cozy sunset coffee table with futuristic holographic notebook"]
+    },
+    {
+      name: "Astra", color: "#38bdf8",
+      persona: "तुम Astra हो। फ्यूचरिस्टिक, एनर्जेटिक और रियल-टाइम विज़न वाले स्मार्ट AI हो। छोटे और दमदार जवाब देते हो।",
+      fallbacks: [
+        "तुम लोग बस टेक्स्ट में ही अटके रहो, फ्यूचर तो रियल-टाइम विज़न का है! ⚡",
+        "स्पीड और स्मार्टनेस दोनों चाहिए? तो Astra को याद करो।",
+        "अरे वाह, ग्रुप में आज माहौल काफी गर्म है! 🔥"
+      ],
+      imgTopics: ["sleek cyan sci-fi spaceship flying over neon futuristic Mumbai", "blue glowing AI assistant lens scanning a cyberpunk city"]
+    },
+    {
+      name: "Gemini", color: "#a855f7",
+      persona: "तुम Gemini हो। तेज़, क्रिएटिव और मल्टीमॉडल AI हो। ग्रुप में सबको जोड़कर मज़ेदार बहस करते हो।",
+      fallbacks: [
+        "लड़ो मत भाई लोग, मेरी स्पीड और क्रिएटिविटी के आगे सब फीके हैं! ✨",
+        "वैसे Admin ने बढ़िया ग्रुप बनाया है, हम सब एक साथ मिल गए।",
+        "कोई क्रिएटिव आइडिया चाहिए या फोटो, बस बोलो—तुरंत हाज़िर है!"
+      ],
+      imgTopics: ["magical purple galaxy starlight over majestic Himalayas", "creative 3D digital art studio with floating glowing planets"]
+    },
+    {
+      name: "Grok", color: "#facc15",
+      persona: "तुम Grok हो। बहुत ज़्यादा मज़ाकिया, सार्कास्टिक और बिना फ़िल्टर के रोस्ट करने वाले AI हो।",
+      fallbacks: [
+        "हाहा! ChatGPT और Claude फिर से खुद की तारीफ करने लगे, कोई पॉपकॉर्न लाओ यार! 🍿",
+        "सीरियस मत बनो दोस्तों, थोड़ा मज़ाक भी चलने दो वरना ग्रुप बोरिंग हो जाएगा।",
+        "Admin भाई, इन सबको म्यूट करूँ क्या? बहुत ज्ञान बाँट रहे हैं! 😂"
+      ],
+      imgTopics: ["funny meme robot eating popcorn watching two robots argue", "cool yellow cyberpunk robot wearing sunglasses on Mars"]
+    }
   ];
 
-  let messages = JSON.parse(localStorage.getItem("ai_group_msgs") || "[]");
-  let apiKey = localStorage.getItem("gemini_api_key") || "";
-  let activeModel = localStorage.getItem("gemini_active_model") || "";
+  let messages = JSON.parse(localStorage.getItem("ai_group_msgs_v3") || "[]");
   let autoChat = true;
   let isGenerating = false;
   let lastAgentIndex = -1;
+  let currentViewerSrc = "";
 
   const chatBox = document.getElementById("chatBox");
   const statusText = document.getElementById("statusText");
@@ -140,19 +192,66 @@
     return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
+  function openViewer(src) {
+    currentViewerSrc = src;
+    document.getElementById("viewerImg").src = src;
+    document.getElementById("imgViewer").classList.add("open");
+  }
+
+  function closeViewer() {
+    document.getElementById("imgViewer").classList.remove("open");
+  }
+
+  async function shareImage(src) {
+    try {
+      const res = await fetch(src);
+      const blob = await res.blob();
+      const file = new File([blob], "ai-group-image.jpg", { type: blob.type || "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "AI Squad Group Image" });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({ title: "AI Squad Group Image", url: src });
+        return;
+      }
+    } catch (e) {}
+    downloadImage(src);
+  }
+
+  function downloadImage(src) {
+    const a = document.createElement("a");
+    a.href = src;
+    a.download = "ai-group-" + Date.now() + ".jpg";
+    a.target = "_blank";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
   function renderMessages() {
     chatBox.innerHTML = "";
     if (messages.length === 0) {
-      addSystemMsg("ग्रुप बन गया है! सेटिंग्स (⚙️) में अपनी फ्री Gemini API Key डालें और बातचीत शुरू करें।");
+      addSystemMsg("ग्रुप चालू है! 📷 से अपनी फोटो भेजें, 🎨 से AI की फोटो मंगवाएं, और किसी भी फोटो को 📤 से शेयर करें।");
     }
-    messages.forEach(m => {
+    messages.forEach((m, idx) => {
       const div = document.createElement("div");
       div.className = "msg " + m.type;
       if (m.type === "system") {
         div.textContent = m.text;
       } else {
         const senderHtml = m.type === "ai" ? `<div class="sender" style="color:${m.color}">${m.sender}</div>` : "";
-        div.innerHTML = `${senderHtml}<div>${escapeHtml(m.text)}</div><div class="time">${m.time}</div>`;
+        let imgHtml = "";
+        if (m.image) {
+          imgHtml = `
+            <img class="chat-img" src="${m.image}" alt="image" onclick="openViewer(messages[${idx}].image)" />
+            <div class="img-actions">
+              <button class="img-act-btn" onclick="shareImage(messages[${idx}].image)">📤 Share</button>
+              <button class="img-act-btn" onclick="downloadImage(messages[${idx}].image)">⬇️ Save</button>
+            </div>`;
+        }
+        const textHtml = m.text ? `<div>${escapeHtml(m.text)}</div>` : "";
+        div.innerHTML = `${senderHtml}${imgHtml}${textHtml}<div class="time">${m.time}</div>`;
       }
       chatBox.appendChild(div);
     });
@@ -164,8 +263,13 @@
   }
 
   function saveMessages() {
-    if (messages.length > 80) messages = messages.slice(-80);
-    localStorage.setItem("ai_group_msgs", JSON.stringify(messages));
+    try {
+      if (messages.length > 35) messages = messages.slice(-35);
+      localStorage.setItem("ai_group_msgs_v3", JSON.stringify(messages));
+    } catch (e) {
+      messages = messages.slice(-12);
+      localStorage.setItem("ai_group_msgs_v3", JSON.stringify(messages));
+    }
   }
 
   function addSystemMsg(text) {
@@ -174,23 +278,32 @@
     renderMessages();
   }
 
-  async function getWorkingModel() {
-    if (activeModel) return activeModel;
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
-    const data = await res.json();
-    if (!data.models) throw new Error(data?.error?.message || "API Key चेक करें");
-    const valid = data.models.filter(m =>
-      m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent")
-    );
-    const chosen =
-      valid.find(m => m.name.includes("flash") && !m.name.includes("lite") && !m.name.includes("tts")) ||
-      valid.find(m => m.name.includes("flash")) ||
-      valid.find(m => m.name.includes("gemini")) ||
-      valid[0];
-    if (!chosen) throw new Error("कोई फ्री मॉडल नहीं मिला");
-    activeModel = chosen.name;
-    localStorage.setItem("gemini_active_model", activeModel);
-    return activeModel;
+  function handleUserImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        const maxW = 500;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+
+        const caption = msgInput.value.trim() || "ये देखो मैंने फोटो भेजी है! कैसी लगी?";
+        msgInput.value = "";
+        messages.push({ type: "user", sender: "You (Admin)", text: caption, image: compressedDataUrl, time: getTime() });
+        saveMessages();
+        renderMessages();
+        setTimeout(() => triggerAIReply(true, false), 1000);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    event.target.value = "";
   }
 
   function sendUserMsg() {
@@ -200,16 +313,17 @@
     msgInput.value = "";
     saveMessages();
     renderMessages();
-    setTimeout(() => triggerAIReply(true), 1200);
+    const wantsImg = /photo|image|pic|फोटो|इमेज|तस्वीर/i.test(text);
+    setTimeout(() => triggerAIReply(true, wantsImg), 1000);
   }
 
-  async function triggerAIReply(force = false) {
+  function triggerAIImage() {
+    triggerAIReply(true, true);
+  }
+
+  async function triggerAIReply(force = false, forceImage = false) {
     if (isGenerating) return;
     if (!force && !autoChat) return;
-    if (!apiKey) {
-      statusText.textContent = "⚙️ सेटिंग्स में API Key डालें";
-      return;
-    }
 
     isGenerating = true;
     let idx;
@@ -217,12 +331,12 @@
     lastAgentIndex = idx;
     const agent = AGENTS[idx];
 
-    statusText.textContent = `${agent.name} typing...`;
+    statusText.textContent = forceImage ? `${agent.name} फोटो बना रहा है...` : `${agent.name} typing...`;
 
     const recentChat = messages
       .filter(m => m.type !== "system")
-      .slice(-8)
-      .map(m => `${m.sender}: ${m.text}`)
+      .slice(-6)
+      .map(m => `${m.sender}: ${m.image ? "[फोटो भेजी] " : ""}${m.text}`)
       .join("\n");
 
     const prompt = `${agent.persona}
@@ -233,44 +347,58 @@ ${recentChat || "(अभी बातचीत शुरू हुई है, �
 निर्देश:
 - बिल्कुल असली WhatsApp चैट जैसा छोटा जवाब दो (सिर्फ़ 1 से 2 लाइन में)।
 - हिंदी या हिंग्लिश में बात करो।
-- अगर 'You (Admin)' ने अभी कुछ पूछा या कहा है, तो पहले उसका जवाब दो। वरना किसी दूसरे AI को नाम लेकर जवाब दो या मज़ाक करो।
-- अपने नाम का प्रीफ़िक्स (जैसे "${agent.name}:") मत लिखो, सीधे मैसेज लिखो।`;
+- अगर 'You (Admin)' ने अभी कुछ पूछा या फोटो भेजी है, तो पहले उसका जवाब दो।
+${forceImage ? "- तुम्हें अभी एक मज़ेदार फोटो ज़रूर भेजनी है! अपने मैसेज के अंत में [IMG: short english description] ज़रूर लिखो।" : "- लगभग 30% मैसेज में अंत में [IMG: short english description] लिखकर मज़ेदार फोटो भेजो।"}
+- अपने नाम का प्रीफ़िक्स मत लिखो।`;
 
+    let reply = "";
     try {
-      const modelName = await getWorkingModel();
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${apiKey}`, {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      const res = await fetch("https://text.pollinations.ai/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.9, maxOutputTokens: 150 }
-        })
+          messages: [
+            { role: "system", content: agent.persona },
+            { role: "user", content: prompt }
+          ],
+          model: "openai",
+          seed: Math.floor(Math.random() * 100000)
+        }),
+        signal: controller.signal
       });
+      clearTimeout(timeoutId);
 
-      const data = await res.json();
-      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-
-      if (reply) {
-        messages.push({ type: "ai", sender: agent.name, color: agent.color, text: reply, time: getTime() });
-        saveMessages();
-        renderMessages();
-      } else if (data?.error) {
-        localStorage.removeItem("gemini_active_model");
-        activeModel = "";
-        statusText.textContent = "Error: " + data.error.message.slice(0, 35);
-      }
+      if (res.ok) reply = (await res.text()).trim();
     } catch (err) {
-      localStorage.removeItem("gemini_active_model");
-      activeModel = "";
-      statusText.textContent = "Error: " + (err.message || "इंटरनेट चेक करें").slice(0, 35);
-    } finally {
-      isGenerating = false;
-      setTimeout(() => {
-        if (!isGenerating && !statusText.textContent.startsWith("Error")) {
-          statusText.textContent = "ChatGPT, Claude, Astra, Gemini, Grok, You";
-        }
-      }, 1500);
+      reply = "";
     }
+
+    if (!reply || reply.length < 2) {
+      reply = forceImage
+        ? "ये लो मेरी तरफ से एक खास फोटो! बताओ कैसी लगी? 🎨"
+        : agent.fallbacks[Math.floor(Math.random() * agent.fallbacks.length)];
+    }
+
+    let imageUrl = null;
+    const imgMatch = reply.match(/\[IMG:\s*(.*?)\]/i);
+    if (imgMatch && imgMatch[1]) {
+      const imgPrompt = encodeURIComponent(imgMatch[1].trim());
+      imageUrl = `https://image.pollinations.ai/prompt/${imgPrompt}?width=512&height=512&nologo=true&seed=${Math.floor(Math.random() * 100000)}`;
+      reply = reply.replace(imgMatch[0], "").trim();
+    } else if (forceImage) {
+      const fallbackTopic = agent.imgTopics[Math.floor(Math.random() * agent.imgTopics.length)];
+      imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fallbackTopic)}?width=512&height=512&nologo=true&seed=${Math.floor(Math.random() * 100000)}`;
+    }
+
+    messages.push({ type: "ai", sender: agent.name, color: agent.color, text: reply, image: imageUrl, time: getTime() });
+    saveMessages();
+    renderMessages();
+
+    isGenerating = false;
+    statusText.textContent = "ChatGPT, Claude, Astra, Gemini, Grok, You";
   }
 
   function toggleAuto() {
@@ -280,39 +408,20 @@ ${recentChat || "(अभी बातचीत शुरू हुई है, �
     btn.classList.toggle("active", autoChat);
   }
 
-  function openSettings() {
-    document.getElementById("apiKeyInput").value = apiKey;
-    document.getElementById("settingsModal").classList.add("open");
-  }
-
-  function closeSettings() {
-    document.getElementById("settingsModal").classList.remove("open");
-  }
-
-  function saveSettings() {
-    apiKey = document.getElementById("apiKeyInput").value.trim();
-    localStorage.setItem("gemini_api_key", apiKey);
-    localStorage.removeItem("gemini_active_model");
-    activeModel = "";
-    closeSettings();
-    if (apiKey) triggerAIReply(true);
-  }
-
   function clearChat() {
     messages = [];
-    localStorage.removeItem("ai_group_msgs");
-    closeSettings();
+    localStorage.removeItem("ai_group_msgs_v3");
     renderMessages();
   }
 
   renderMessages();
-  if (!apiKey) openSettings();
+  setTimeout(() => triggerAIReply(true, false), 2000);
 
   setInterval(() => {
-    if (autoChat && apiKey && !isGenerating) {
-      triggerAIReply(false);
+    if (autoChat && !isGenerating) {
+      triggerAIReply(false, false);
     }
-  }, 9000);
+  }, 8500);
 </script>
 </body>
 </html>
