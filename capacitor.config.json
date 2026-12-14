@@ -1,0 +1,8 @@
+{
+  "appId": "com.agentlok.groupchat",
+  "appName": "AI Group Chat",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
