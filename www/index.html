@@ -127,6 +127,7 @@
 
   let messages = JSON.parse(localStorage.getItem("ai_group_msgs") || "[]");
   let apiKey = localStorage.getItem("gemini_api_key") || "";
+  let activeModel = localStorage.getItem("gemini_active_model") || "";
   let autoChat = true;
   let isGenerating = false;
   let lastAgentIndex = -1;
@@ -173,6 +174,25 @@
     renderMessages();
   }
 
+  async function getWorkingModel() {
+    if (activeModel) return activeModel;
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+    const data = await res.json();
+    if (!data.models) throw new Error(data?.error?.message || "API Key चेक करें");
+    const valid = data.models.filter(m =>
+      m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent")
+    );
+    const chosen =
+      valid.find(m => m.name.includes("flash") && !m.name.includes("lite") && !m.name.includes("tts")) ||
+      valid.find(m => m.name.includes("flash")) ||
+      valid.find(m => m.name.includes("gemini")) ||
+      valid[0];
+    if (!chosen) throw new Error("कोई फ्री मॉडल नहीं मिला");
+    activeModel = chosen.name;
+    localStorage.setItem("gemini_active_model", activeModel);
+    return activeModel;
+  }
+
   function sendUserMsg() {
     const text = msgInput.value.trim();
     if (!text) return;
@@ -217,12 +237,13 @@ ${recentChat || "(अभी बातचीत शुरू हुई है, �
 - अपने नाम का प्रीफ़िक्स (जैसे "${agent.name}:") मत लिखो, सीधे मैसेज लिखो।`;
 
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      const modelName = await getWorkingModel();
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${apiKey}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.9, maxOutputTokens: 120 }
+          generationConfig: { temperature: 0.9, maxOutputTokens: 150 }
         })
       });
 
@@ -234,14 +255,20 @@ ${recentChat || "(अभी बातचीत शुरू हुई है, �
         saveMessages();
         renderMessages();
       } else if (data?.error) {
-        statusText.textContent = "API Error: " + data.error.message.slice(0, 30);
+        localStorage.removeItem("gemini_active_model");
+        activeModel = "";
+        statusText.textContent = "Error: " + data.error.message.slice(0, 35);
       }
     } catch (err) {
-      statusText.textContent = "इंटरनेट या API एरर";
+      localStorage.removeItem("gemini_active_model");
+      activeModel = "";
+      statusText.textContent = "Error: " + (err.message || "इंटरनेट चेक करें").slice(0, 35);
     } finally {
       isGenerating = false;
       setTimeout(() => {
-        if (!isGenerating) statusText.textContent = "ChatGPT, Claude, Astra, Gemini, Grok, You";
+        if (!isGenerating && !statusText.textContent.startsWith("Error")) {
+          statusText.textContent = "ChatGPT, Claude, Astra, Gemini, Grok, You";
+        }
       }, 1500);
     }
   }
@@ -265,6 +292,8 @@ ${recentChat || "(अभी बातचीत शुरू हुई है, �
   function saveSettings() {
     apiKey = document.getElementById("apiKeyInput").value.trim();
     localStorage.setItem("gemini_api_key", apiKey);
+    localStorage.removeItem("gemini_active_model");
+    activeModel = "";
     closeSettings();
     if (apiKey) triggerAIReply(true);
   }
